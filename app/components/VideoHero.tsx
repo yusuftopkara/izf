@@ -10,20 +10,25 @@ interface VideoHeroProps {
   videoType?: 'youtube' | 'mp4'
 }
 
+const DEFAULT_VIDEO = '/videos/zumbaarkaplan.mp4'
+const DEFAULT_POSTER = '/images/hero-poster.jpg'
+
 // ─── Component ────────────────────────────────────────────────────────────────
 export default function VideoHero({ children, videoUrl, videoType = 'mp4' }: VideoHeroProps) {
   const [muted, setMuted] = useState(true)
-  const [isMobile, setIsMobile] = useState(false)
+  // null = henüz bilinmiyor; video ancak masaüstü kesinleşince yüklenir
+  const [isMobile, setIsMobile] = useState<boolean | null>(null)
   const [videoLoaded, setVideoLoaded] = useState(false)
 
   const videoRef = useRef<HTMLVideoElement>(null)
 
   // Mobil tespiti
   useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 768)
+    const mq = window.matchMedia('(max-width: 767px)')
+    const check = () => setIsMobile(mq.matches)
     check()
-    window.addEventListener('resize', check)
-    return () => window.removeEventListener('resize', check)
+    mq.addEventListener('change', check)
+    return () => mq.removeEventListener('change', check)
   }, [])
 
   function toggleMute() {
@@ -34,8 +39,13 @@ export default function VideoHero({ children, videoUrl, videoType = 'mp4' }: Vid
   }
 
   // Video URL - fallback to default
-  const finalVideoUrl = videoUrl || '/videos/zumbaarkaplan.mp4'
+  const finalVideoUrl = videoUrl || DEFAULT_VIDEO
   const isYouTube = videoType === 'youtube' || finalVideoUrl.includes('youtube.com') || finalVideoUrl.includes('youtu.be')
+
+  // Poster sadece varsayılan video için var (admin'den farklı video girilirse eşleşmez)
+  const posterUrl = finalVideoUrl === DEFAULT_VIDEO ? DEFAULT_POSTER : undefined
+  // Mobilde poster varsa video hiç indirilmez → egress tasarrufu
+  const showVideo = isMobile === false || (isMobile === true && !posterUrl)
 
   return (
     <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#1a1a2e]">
@@ -63,18 +73,35 @@ export default function VideoHero({ children, videoUrl, videoType = 'mp4' }: Vid
             />
           </div>
         ) : (
-          /* Self-hosted MP4 video - works on both desktop and mobile */
-          <video
-            ref={videoRef}
-            src={finalVideoUrl}
-            autoPlay
-            muted={muted}
-            loop
-            playsInline
-            onLoadedData={() => setVideoLoaded(true)}
-            className="absolute inset-0 h-full w-full object-cover"
-            style={{ pointerEvents: 'none' }}
-          />
+          <>
+            {/* Poster: video gelene kadar (ve mobilde her zaman) görünen kare */}
+            {posterUrl && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={posterUrl}
+                alt=""
+                aria-hidden="true"
+                fetchPriority="high"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            )}
+            {/* Self-hosted MP4 video - sadece masaüstünde (poster yoksa mobilde de) */}
+            {showVideo && (
+              <video
+                ref={videoRef}
+                src={finalVideoUrl}
+                poster={posterUrl}
+                autoPlay
+                muted={muted}
+                loop
+                playsInline
+                preload="metadata"
+                onLoadedData={() => setVideoLoaded(true)}
+                className="absolute inset-0 h-full w-full object-cover"
+                style={{ pointerEvents: 'none' }}
+              />
+            )}
+          </>
         )}
 
         {/* Overlay: video üzerinde metinler okunabilsin */}
