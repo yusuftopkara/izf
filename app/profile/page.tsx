@@ -75,7 +75,7 @@ function ProfileLogin({ onSuccess }: { onSuccess: () => void }) {
 
   return (
     <div className="flex min-h-[80vh] items-center justify-center px-4">
-      <div className="w-full max-w-sm rounded-3xl bg-[#1a1a2e]/80 border border-white/10 p-8 shadow-2xl backdrop-blur-sm">
+      <div className="w-full max-w-sm rounded-3xl bg-[#2a050c]/80 border border-white/10 p-8 shadow-2xl backdrop-blur-sm">
         <div className="mb-6 text-center">
           <div className="mb-3 text-4xl">👤</div>
           <h1 className="text-2xl font-extrabold text-white" data-testid="profile-login-title">
@@ -96,7 +96,7 @@ function ProfileLogin({ onSuccess }: { onSuccess: () => void }) {
                 onChange={(e) => setName(e.target.value)}
                 required
                 placeholder={t('auth.namePlaceholder')}
-                className="w-full rounded-xl bg-white/10 px-4 py-3 text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-orange-500"
+                className="w-full rounded-xl bg-white/10 px-4 py-3 text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-[#e9b949]"
               />
             </div>
           )}
@@ -108,7 +108,7 @@ function ProfileLogin({ onSuccess }: { onSuccess: () => void }) {
               onChange={(e) => setEmail(e.target.value)}
               required
               placeholder={t('auth.emailPlaceholder')}
-              className="w-full rounded-xl bg-white/10 px-4 py-3 text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-orange-500"
+              className="w-full rounded-xl bg-white/10 px-4 py-3 text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-[#e9b949]"
             />
           </div>
           <div>
@@ -119,7 +119,7 @@ function ProfileLogin({ onSuccess }: { onSuccess: () => void }) {
               onChange={(e) => setPassword(e.target.value)}
               required
               placeholder="••••••••"
-              className="w-full rounded-xl bg-white/10 px-4 py-3 text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-orange-500"
+              className="w-full rounded-xl bg-white/10 px-4 py-3 text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-[#e9b949]"
             />
           </div>
 
@@ -131,7 +131,7 @@ function ProfileLogin({ onSuccess }: { onSuccess: () => void }) {
             type="submit"
             disabled={loading}
             data-testid="profile-login-submit"
-            className="w-full rounded-xl bg-orange-500 py-3 font-bold text-white transition hover:bg-orange-400 disabled:opacity-60"
+            className="w-full rounded-xl bg-[#b3122e] py-3 font-bold text-white transition hover:bg-[#c8173a] disabled:opacity-60"
           >
             {loading ? t('auth.loading') : mode === 'login' ? t('auth.loginBtn') : t('auth.profileCreateTitle')}
           </button>
@@ -141,14 +141,14 @@ function ProfileLogin({ onSuccess }: { onSuccess: () => void }) {
           {mode === 'login' ? (
             <>
               {t('auth.noAccountShort')}{' '}
-              <button onClick={() => setMode('register')} className="font-semibold text-orange-400 hover:underline">
+              <button onClick={() => setMode('register')} className="font-semibold text-[#e9b949] hover:underline">
                 {t('auth.registerLink')}
               </button>
             </>
           ) : (
             <>
               {t('auth.hasAccountShort')}{' '}
-              <button onClick={() => setMode('login')} className="font-semibold text-orange-400 hover:underline">
+              <button onClick={() => setMode('login')} className="font-semibold text-[#e9b949] hover:underline">
                 {t('auth.loginLink')}
               </button>
             </>
@@ -169,7 +169,7 @@ function TicketCard({ ticket, userName }: { ticket: Ticket; userName: string }) 
   const isUsed = ticket.status === 'used'
 
   return (
-    <div className={`rounded-3xl border p-5 transition ${isUsed ? 'border-white/5 bg-white/5 opacity-60' : 'border-orange-500/20 bg-gradient-to-br from-[#1a1a2e] to-[#16213e]'}`}>
+    <div className={`rounded-3xl border p-5 transition ${isUsed ? 'border-white/5 bg-white/5 opacity-60' : 'border-[#e9b949]/20 bg-gradient-to-br from-[#2a050c] to-[#3a060f]'}`}>
       <div className="flex items-start justify-between mb-4">
         <div>
           <p className="font-bold text-white">{ticket.event_title}</p>
@@ -209,7 +209,7 @@ function TicketCard({ ticket, userName }: { ticket: Ticket; userName: string }) 
               attendeeName: userName || 'Attendee',
               eventTitle: ticket.event_title,
             })}
-            className="flex items-center gap-2 rounded-xl bg-orange-500/20 px-4 py-2 text-sm font-semibold text-orange-400 transition hover:bg-orange-500/30"
+            className="flex items-center gap-2 rounded-xl bg-[#e9b949]/20 px-4 py-2 text-sm font-semibold text-[#e9b949] transition hover:bg-[#e9b949]/30"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-4 w-4">
               <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -281,19 +281,19 @@ function ProfileDashboard({ authToken, onLogout }: { authToken: string; onLogout
   const userInitial = displayName.charAt(0).toUpperCase()
 
   return (
-    <div className="min-h-screen bg-[#0d0d1a] pt-20">
+    <div className="min-h-screen bg-[#14060a] pt-20">
       <div className="mx-auto max-w-2xl px-4 py-8">
         {/* User Profile Card */}
-        <div className="mb-8 rounded-3xl bg-gradient-to-br from-[#1a1a2e] to-[#16213e] border border-white/10 p-6">
+        <div className="mb-8 rounded-3xl bg-gradient-to-br from-[#2a050c] to-[#3a060f] border border-white/10 p-6">
           <div className="flex items-center gap-4">
-            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-orange-500 text-2xl font-bold text-white">
+            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#b3122e] text-2xl font-bold text-white">
               {userInitial}
             </div>
             <div className="flex-1">
               <h1 className="text-xl font-bold text-white">{displayName}</h1>
               <p className="text-sm text-white/50">{user?.email}</p>
               <span className={`inline-block mt-1 rounded-full px-2 py-0.5 text-xs font-semibold ${
-                isAdmin ? 'bg-orange-500/20 text-orange-400' : 'bg-white/10 text-white/60'
+                isAdmin ? 'bg-[#e9b949]/20 text-[#e9b949]' : 'bg-white/10 text-white/60'
               }`}>
                 {isAdmin ? t('profileDash.roleAdmin') : t('profileDash.roleUser')}
               </span>
@@ -305,7 +305,7 @@ function ProfileDashboard({ authToken, onLogout }: { authToken: string; onLogout
         <div className="mb-8 grid grid-cols-2 gap-3">
           <Link
             href="/profile/settings"
-            className="flex items-center gap-3 rounded-2xl bg-[#1a1a2e] border border-white/10 p-4 transition hover:bg-[#1a1a2e]/80"
+            className="flex items-center gap-3 rounded-2xl bg-[#2a050c] border border-white/10 p-4 transition hover:bg-[#2a050c]/80"
           >
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-500/20">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-5 w-5 text-purple-400">
@@ -318,10 +318,10 @@ function ProfileDashboard({ authToken, onLogout }: { authToken: string; onLogout
           {isAdmin && (
             <Link
               href="/admin"
-              className="flex items-center gap-3 rounded-2xl bg-[#1a1a2e] border border-white/10 p-4 transition hover:bg-[#1a1a2e]/80"
+              className="flex items-center gap-3 rounded-2xl bg-[#2a050c] border border-white/10 p-4 transition hover:bg-[#2a050c]/80"
             >
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/20">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-5 w-5 text-orange-400">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#e9b949]/20">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-5 w-5 text-[#e9b949]">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
@@ -332,7 +332,7 @@ function ProfileDashboard({ authToken, onLogout }: { authToken: string; onLogout
 
           <button
             onClick={onLogout}
-            className="flex items-center gap-3 rounded-2xl bg-[#1a1a2e] border border-white/10 p-4 transition hover:bg-red-500/10 hover:border-red-500/30"
+            className="flex items-center gap-3 rounded-2xl bg-[#2a050c] border border-white/10 p-4 transition hover:bg-red-500/10 hover:border-red-500/30"
           >
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-500/20">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-5 w-5 text-red-400">
@@ -344,7 +344,7 @@ function ProfileDashboard({ authToken, onLogout }: { authToken: string; onLogout
 
           <button
             onClick={() => setShowDeleteModal(true)}
-            className="flex items-center gap-3 rounded-2xl bg-[#1a1a2e] border border-white/10 p-4 transition hover:bg-red-500/10 hover:border-red-500/30"
+            className="flex items-center gap-3 rounded-2xl bg-[#2a050c] border border-white/10 p-4 transition hover:bg-red-500/10 hover:border-red-500/30"
           >
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-500/20">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-5 w-5 text-red-400">
@@ -358,7 +358,7 @@ function ProfileDashboard({ authToken, onLogout }: { authToken: string; onLogout
         {/* Delete Account Modal */}
         {showDeleteModal && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
-            <div className="mx-4 w-full max-w-sm rounded-3xl bg-[#1a1a2e] border border-white/10 p-6 shadow-2xl">
+            <div className="mx-4 w-full max-w-sm rounded-3xl bg-[#2a050c] border border-white/10 p-6 shadow-2xl">
               <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-red-500/20">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-7 w-7 text-red-400">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
@@ -391,7 +391,7 @@ function ProfileDashboard({ authToken, onLogout }: { authToken: string; onLogout
         <div className="mb-6">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-lg font-bold text-white">{t('profileDash.myTickets')}</h2>
-            <Link href="/" className="text-sm font-semibold text-orange-400 hover:underline">
+            <Link href="/" className="text-sm font-semibold text-[#e9b949] hover:underline">
               {t('profileDash.buyTicket')}
             </Link>
           </div>
@@ -418,7 +418,7 @@ function ProfileDashboard({ authToken, onLogout }: { authToken: string; onLogout
               <button
                 key={f}
                 onClick={() => setFilter(f)}
-                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${filter === f ? 'bg-orange-500 text-white' : 'bg-white/5 text-white/60 hover:bg-white/10'}`}
+                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${filter === f ? 'bg-[#b3122e] text-white' : 'bg-white/5 text-white/60 hover:bg-white/10'}`}
               >
                 {f === 'all' ? t('profileDash.filterAll') : f === 'active' ? t('profileDash.filterActive') : t('profileDash.filterUsed')}
               </button>
@@ -437,7 +437,7 @@ function ProfileDashboard({ authToken, onLogout }: { authToken: string; onLogout
               {filter === 'all' && (
                 <a
                   href="/"
-                  className="rounded-xl bg-orange-500 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-orange-400"
+                  className="rounded-xl bg-[#b3122e] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#c8173a]"
                 >
                   {t('profileDash.buyTicket')}
                 </a>
@@ -453,8 +453,8 @@ function ProfileDashboard({ authToken, onLogout }: { authToken: string; onLogout
         </div>
 
         {/* Festival info */}
-        <div className="mt-10 rounded-2xl bg-orange-500/10 border border-orange-500/20 px-5 py-4">
-          <p className="text-sm font-bold text-orange-400 mb-1">9th Istanbul International Zumba Festival</p>
+        <div className="mt-10 rounded-2xl bg-[#e9b949]/10 border border-[#e9b949]/20 px-5 py-4">
+          <p className="text-sm font-bold text-[#e9b949] mb-1">9th Istanbul International Zumba Festival</p>
           <p className="text-xs text-white/50">{t('profileDash.festivalDates')}</p>
           <p className="mt-2 text-xs text-white/40">{t('profileDash.qrHint')}</p>
         </div>
@@ -483,7 +483,7 @@ export default function ProfilePage() {
 
   if (!token) {
     return (
-      <div className="min-h-screen bg-[#0d0d1a] pt-20">
+      <div className="min-h-screen bg-[#14060a] pt-20">
         <ProfileLogin onSuccess={() => setToken(getToken())} />
       </div>
     )

@@ -2,11 +2,11 @@
 
 export default function KVKKPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#0a0a1a] via-[#1a1a2e] to-[#0a0a1a] text-white pt-32 pb-20 px-4">
+    <div className="min-h-screen bg-gradient-to-b from-[#0a0a1a] via-[#2a050c] to-[#0a0a1a] text-white pt-32 pb-20 px-4">
       <div className="mx-auto max-w-3xl">
         {/* Header */}
         <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 rounded-full bg-orange-500/10 border border-orange-500/20 px-4 py-1.5 text-xs font-semibold text-orange-400 mb-4">
+          <div className="inline-flex items-center gap-2 rounded-full bg-[#e9b949]/10 border border-[#e9b949]/20 px-4 py-1.5 text-xs font-semibold text-[#e9b949] mb-4">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-4 w-4">
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
             </svg>
@@ -71,7 +71,7 @@ export default function KVKKPage() {
           </Section>
 
           <Section title="7. İletişim">
-            <p>KVKK kapsamındaki taleplerinizi <span className="text-orange-400 font-semibold">info@istanbulzumbafestival.com</span> adresine iletebilirsiniz.</p>
+            <p>KVKK kapsamındaki taleplerinizi <span className="text-[#e9b949] font-semibold">info@istanbulzumbafestival.com</span> adresine iletebilirsiniz.</p>
           </Section>
         </div>
       </div>
@@ -103,7 +103,7 @@ function InfoCard({ icon, label, value }: { icon: string; label: string; value: 
 function Li({ children }: { children: React.ReactNode }) {
   return (
     <li className="flex items-start gap-2">
-      <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-orange-400 shrink-0" />
+      <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#c8173a] shrink-0" />
       <span>{children}</span>
     </li>
   )

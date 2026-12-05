@@ -4,7 +4,7 @@ import Link from 'next/link'
 
 export default function PaymentErrorPage() {
   return (
-    <div className="min-h-screen bg-[#0d0d1a] pt-20 flex items-center justify-center px-4">
+    <div className="min-h-screen bg-[#14060a] pt-20 flex items-center justify-center px-4">
       <div className="w-full max-w-md text-center">
         <div className="mb-6 flex justify-center">
           <div className="flex h-20 w-20 items-center justify-center rounded-full bg-red-500/20">
@@ -22,7 +22,7 @@ export default function PaymentErrorPage() {
         <div className="flex flex-col gap-3">
           <Link
             href="/"
-            className="rounded-xl bg-orange-500 px-6 py-3 font-bold text-white transition hover:bg-orange-400"
+            className="rounded-xl bg-[#b3122e] px-6 py-3 font-bold text-white transition hover:bg-[#c8173a]"
           >
             Tekrar Dene
           </Link>

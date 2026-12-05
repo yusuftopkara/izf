@@ -162,10 +162,10 @@ export default function ProfileSettingsPage() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-[#0d0d1a] pt-20 flex items-center justify-center">
+      <div className="min-h-screen bg-[#14060a] pt-20 flex items-center justify-center">
         <div className="text-center">
           <p className="text-white/60 mb-4">{t('profileSettings.loginRequired')}</p>
-          <Link href="/profile" className="rounded-xl bg-orange-500 px-6 py-2.5 font-bold text-white">
+          <Link href="/profile" className="rounded-xl bg-[#b3122e] px-6 py-2.5 font-bold text-white">
             {t('profileSettings.loginBtn')}
           </Link>
         </div>
@@ -174,7 +174,7 @@ export default function ProfileSettingsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0d0d1a] pt-20">
+    <div className="min-h-screen bg-[#14060a] pt-20">
       <div className="mx-auto max-w-2xl px-4 py-8">
         {/* Header */}
         <div className="mb-8 flex items-center gap-4">
@@ -201,7 +201,7 @@ export default function ProfileSettingsPage() {
         )}
 
         {/* Profile Info Card */}
-        <div className="mb-8 rounded-3xl bg-[#1a1a2e] border border-white/10 p-6">
+        <div className="mb-8 rounded-3xl bg-[#2a050c] border border-white/10 p-6">
           <h2 className="mb-4 text-lg font-bold text-white">{t('profileSettings.profileInfo')}</h2>
 
           {loading ? (
@@ -231,7 +231,7 @@ export default function ProfileSettingsPage() {
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     required
                     placeholder={t('profileSettings.namePlaceholder')}
-                    className="w-full rounded-xl bg-white/10 pl-12 pr-4 py-3 text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-orange-500"
+                    className="w-full rounded-xl bg-white/10 pl-12 pr-4 py-3 text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-[#e9b949]"
                   />
                 </div>
               </div>
@@ -285,7 +285,7 @@ export default function ProfileSettingsPage() {
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
                     placeholder={t('profileSettings.phonePlaceholder')}
-                    className="w-full rounded-xl bg-white/10 pl-12 pr-4 py-3 text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-orange-500"
+                    className="w-full rounded-xl bg-white/10 pl-12 pr-4 py-3 text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-[#e9b949]"
                   />
                 </div>
               </div>
@@ -313,7 +313,7 @@ export default function ProfileSettingsPage() {
                     value={form.city}
                     onChange={(e) => setForm({ ...form, city: e.target.value })}
                     placeholder={t('profileSettings.cityPlaceholder')}
-                    className="w-full rounded-xl bg-white/10 pl-12 pr-4 py-3 text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-orange-500"
+                    className="w-full rounded-xl bg-white/10 pl-12 pr-4 py-3 text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-[#e9b949]"
                   />
                 </div>
               </div>
@@ -326,7 +326,7 @@ export default function ProfileSettingsPage() {
                   onChange={(e) => setForm({ ...form, bio: e.target.value })}
                   placeholder={t('profileSettings.bioPlaceholder')}
                   rows={4}
-                  className="w-full resize-none rounded-xl bg-white/10 px-4 py-3 text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-orange-500"
+                  className="w-full resize-none rounded-xl bg-white/10 px-4 py-3 text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-[#e9b949]"
                 />
               </div>
 
@@ -336,7 +336,7 @@ export default function ProfileSettingsPage() {
                 <select
                   value={form.country}
                   onChange={(e) => setForm({ ...form, country: e.target.value as 'TR' | 'OTHER' })}
-                  className="w-full rounded-xl bg-white/10 px-4 py-3 text-white outline-none focus:ring-2 focus:ring-orange-500"
+                  className="w-full rounded-xl bg-white/10 px-4 py-3 text-white outline-none focus:ring-2 focus:ring-[#e9b949]"
                 >
                   <option value="TR">🇹🇷 Türkiye</option>
                   <option value="OTHER">🌍 International (Diğer)</option>
@@ -346,7 +346,7 @@ export default function ProfileSettingsPage() {
               <button
                 type="submit"
                 disabled={saving}
-                className="w-full rounded-xl bg-orange-500 py-3 font-bold text-white transition hover:bg-orange-400 disabled:opacity-60"
+                className="w-full rounded-xl bg-[#b3122e] py-3 font-bold text-white transition hover:bg-[#c8173a] disabled:opacity-60"
               >
                 {saving ? t('profileSettings.saving') : t('profileSettings.saveProfile')}
               </button>
@@ -355,7 +355,7 @@ export default function ProfileSettingsPage() {
         </div>
 
         {/* Password Change */}
-        <div className="mb-8 rounded-3xl bg-[#1a1a2e] border border-white/10 p-6">
+        <div className="mb-8 rounded-3xl bg-[#2a050c] border border-white/10 p-6">
           <h2 className="mb-4 text-lg font-bold text-white">{t('profileSettings.passwordChange')}</h2>
 
           <form onSubmit={handlePasswordChange} className="space-y-4">
@@ -366,7 +366,7 @@ export default function ProfileSettingsPage() {
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
                 required
-                className="w-full rounded-xl bg-white/10 px-4 py-3 text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-orange-500"
+                className="w-full rounded-xl bg-white/10 px-4 py-3 text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-[#e9b949]"
               />
             </div>
             <div>
@@ -377,7 +377,7 @@ export default function ProfileSettingsPage() {
                 onChange={(e) => setNewPassword(e.target.value)}
                 required
                 minLength={6}
-                className="w-full rounded-xl bg-white/10 px-4 py-3 text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-orange-500"
+                className="w-full rounded-xl bg-white/10 px-4 py-3 text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-[#e9b949]"
               />
             </div>
             <div>
@@ -387,14 +387,14 @@ export default function ProfileSettingsPage() {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 required
-                className="w-full rounded-xl bg-white/10 px-4 py-3 text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-orange-500"
+                className="w-full rounded-xl bg-white/10 px-4 py-3 text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-[#e9b949]"
               />
             </div>
 
             <button
               type="submit"
               disabled={saving}
-              className="w-full rounded-xl bg-orange-500 py-3 font-bold text-white transition hover:bg-orange-400 disabled:opacity-60"
+              className="w-full rounded-xl bg-[#b3122e] py-3 font-bold text-white transition hover:bg-[#c8173a] disabled:opacity-60"
             >
               {saving ? t('profileSettings.processing') : t('profileSettings.changePassword')}
             </button>

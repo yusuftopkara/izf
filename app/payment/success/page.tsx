@@ -263,7 +263,7 @@ function PaymentSuccessContent() {
   return (
     <>
       {showConfetti && <Confetti />}
-      <div className="min-h-screen bg-[#0d0d1a] pt-20 flex items-center justify-center px-4 relative overflow-hidden">
+      <div className="min-h-screen bg-[#14060a] pt-20 flex items-center justify-center px-4 relative overflow-hidden">
         {/* Background blobs */}
         <div className="pointer-events-none absolute -top-40 -left-40 h-80 w-80 rounded-full bg-purple-900/20 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-40 -right-40 h-80 w-80 rounded-full bg-pink-900/20 blur-3xl" />
@@ -346,7 +346,7 @@ function PaymentSuccessContent() {
                     onChange={(e) => setName(e.target.value)}
                     required
                     placeholder={t('ticket.form.namePlaceholder')}
-                    className="w-full rounded-xl bg-white/10 px-4 py-3 text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-orange-500"
+                    className="w-full rounded-xl bg-white/10 px-4 py-3 text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-[#e9b949]"
                   />
                 </div>
                 <div>
@@ -357,7 +357,7 @@ function PaymentSuccessContent() {
                     onChange={(e) => setEmail(e.target.value)}
                     required
                     placeholder={t('ticket.form.emailPlaceholder')}
-                    className="w-full rounded-xl bg-white/10 px-4 py-3 text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-orange-500"
+                    className="w-full rounded-xl bg-white/10 px-4 py-3 text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-[#e9b949]"
                   />
                 </div>
                 <div>
@@ -367,7 +367,7 @@ function PaymentSuccessContent() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+90 5XX XXX XXXX"
-                    className="w-full rounded-xl bg-white/10 px-4 py-3 text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-orange-500"
+                    className="w-full rounded-xl bg-white/10 px-4 py-3 text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-[#e9b949]"
                   />
                 </div>
 
@@ -377,7 +377,7 @@ function PaymentSuccessContent() {
 
                 <button
                   type="submit"
-                  className="mt-2 w-full rounded-xl bg-orange-500 py-3.5 font-bold text-white transition hover:bg-orange-400 active:scale-[0.98]"
+                  className="mt-2 w-full rounded-xl bg-[#b3122e] py-3.5 font-bold text-white transition hover:bg-[#c8173a] active:scale-[0.98]"
                 >
                   {t('ticket.form.createTicketBtn')}
                 </button>
@@ -466,7 +466,7 @@ export default function PaymentSuccessPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#0d0d1a] pt-20 flex items-center justify-center px-4">
+        <div className="min-h-screen bg-[#14060a] pt-20 flex items-center justify-center px-4">
           <div className="text-center">
             <div className="mb-6 flex justify-center">
               <div className="flex h-20 w-20 items-center justify-center rounded-full bg-white/5">

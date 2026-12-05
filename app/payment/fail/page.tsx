@@ -4,7 +4,7 @@ import Link from 'next/link'
 
 export default function PaymentFailPage() {
   return (
-    <div className="min-h-screen bg-[#0d0d1a] pt-20 flex items-center justify-center px-4 relative overflow-hidden">
+    <div className="min-h-screen bg-[#14060a] pt-20 flex items-center justify-center px-4 relative overflow-hidden">
       {/* Soft background blobs */}
       <div className="pointer-events-none absolute -top-40 -right-40 h-80 w-80 rounded-full bg-red-900/10 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-purple-900/10 blur-3xl" />

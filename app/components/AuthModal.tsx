@@ -123,7 +123,7 @@ export default function AuthModal({ isOpen, initialMode = 'login', onClose, onSu
     <div className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
 
-      <div className="relative z-10 w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl bg-[#1a1a2e] border border-white/10 shadow-2xl">
+      <div className="relative z-10 w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl bg-[#2a050c] border border-white/10 shadow-2xl">
         <div className="p-6">
           <CloseBtn onClick={onClose} />
 
@@ -144,7 +144,7 @@ export default function AuthModal({ isOpen, initialMode = 'login', onClose, onSu
                   onChange={(e) => setName(e.target.value)}
                   required
                   placeholder={t('auth.namePlaceholder')}
-                  className="w-full rounded-xl bg-white/10 px-4 py-3 text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-orange-500"
+                  className="w-full rounded-xl bg-white/10 px-4 py-3 text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-[#e9b949]"
                 />
               </div>
             )}
@@ -156,7 +156,7 @@ export default function AuthModal({ isOpen, initialMode = 'login', onClose, onSu
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder={t('auth.phonePlaceholder')}
-                  className="w-full rounded-xl bg-white/10 px-4 py-3 text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-orange-500"
+                  className="w-full rounded-xl bg-white/10 px-4 py-3 text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-[#e9b949]"
                 />
               </div>
             )}
@@ -168,7 +168,7 @@ export default function AuthModal({ isOpen, initialMode = 'login', onClose, onSu
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 placeholder="ornek@email.com"
-                className="w-full rounded-xl bg-white/10 px-4 py-3 text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-orange-500"
+                className="w-full rounded-xl bg-white/10 px-4 py-3 text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-[#e9b949]"
               />
             </div>
             <div>
@@ -179,7 +179,7 @@ export default function AuthModal({ isOpen, initialMode = 'login', onClose, onSu
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 placeholder="••••••••"
-                className="w-full rounded-xl bg-white/10 px-4 py-3 text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-orange-500"
+                className="w-full rounded-xl bg-white/10 px-4 py-3 text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-[#e9b949]"
               />
             </div>
 
@@ -189,23 +189,23 @@ export default function AuthModal({ isOpen, initialMode = 'login', onClose, onSu
                   type="checkbox"
                   checked={kvkkAccepted}
                   onChange={(e) => setKvkkAccepted(e.target.checked)}
-                  className="mt-1 h-4 w-4 rounded border-white/30 bg-white/10 text-orange-500 focus:ring-orange-500"
+                  className="mt-1 h-4 w-4 rounded border-white/30 bg-white/10 text-[#e9b949] focus:ring-[#e9b949]"
                 />
                 <span className="text-xs text-white/60">
                   {locale === 'tr' ? (
                     <>
-                      <a href="/kvkk" target="_blank" className="text-orange-400 hover:underline">{t('footer.kvkk')}</a>
+                      <a href="/kvkk" target="_blank" className="text-[#e9b949] hover:underline">{t('footer.kvkk')}</a>
                       {' ve '}
-                      <a href="/gizlilik" target="_blank" className="text-orange-400 hover:underline">{t('footer.privacy')}</a>
+                      <a href="/gizlilik" target="_blank" className="text-[#e9b949] hover:underline">{t('footer.privacy')}</a>
                       {' '}
                       {t('auth.kvkk')}
                     </>
                   ) : (
                     <>
                       I have read and accept the{' '}
-                      <a href="/kvkk" target="_blank" className="text-orange-400 hover:underline">{t('footer.kvkk')}</a>
+                      <a href="/kvkk" target="_blank" className="text-[#e9b949] hover:underline">{t('footer.kvkk')}</a>
                       {' and '}
-                      <a href="/gizlilik" target="_blank" className="text-orange-400 hover:underline">{t('footer.privacy')}</a>
+                      <a href="/gizlilik" target="_blank" className="text-[#e9b949] hover:underline">{t('footer.privacy')}</a>
                       .
                     </>
                   )}
@@ -220,7 +220,7 @@ export default function AuthModal({ isOpen, initialMode = 'login', onClose, onSu
             <button
               type="submit"
               disabled={loading}
-              className="mt-2 w-full rounded-xl bg-orange-500 py-3 font-bold text-white transition hover:bg-orange-400 disabled:opacity-60"
+              className="mt-2 w-full rounded-xl bg-[#b3122e] py-3 font-bold text-white transition hover:bg-[#c8173a] disabled:opacity-60"
             >
               {loading ? t('auth.loading') : mode === 'login' ? t('auth.loginBtn') : t('auth.registerBtn')}
             </button>
@@ -230,14 +230,14 @@ export default function AuthModal({ isOpen, initialMode = 'login', onClose, onSu
             {mode === 'login' ? (
               <>
                 {t('auth.noAccount')}{' '}
-                <button onClick={() => { setMode('register'); setError('') }} className="font-semibold text-orange-400 hover:underline">
+                <button onClick={() => { setMode('register'); setError('') }} className="font-semibold text-[#e9b949] hover:underline">
                   {t('auth.registerLink')}
                 </button>
               </>
             ) : (
               <>
                 {t('auth.hasAccount')}{' '}
-                <button onClick={() => { setMode('login'); setError('') }} className="font-semibold text-orange-400 hover:underline">
+                <button onClick={() => { setMode('login'); setError('') }} className="font-semibold text-[#e9b949] hover:underline">
                   {t('auth.loginLink')}
                 </button>
               </>

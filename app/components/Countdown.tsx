@@ -1,80 +1,131 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useLocale } from '../context/LocaleContext'
+import { FESTIVAL_START } from '../lib/festival'
 
 interface TimeLeft {
-  months: number
   days: number
   hours: number
   minutes: number
   seconds: number
 }
 
-interface CountdownProps {
-  targetDate?: string
+function calcTimeLeft(target: string): TimeLeft {
+  const diff = Math.max(0, new Date(target).getTime() - Date.now())
+  const total = Math.floor(diff / 1000)
+  return {
+    days: Math.floor(total / 86400),
+    hours: Math.floor((total % 86400) / 3600),
+    minutes: Math.floor((total % 3600) / 60),
+    seconds: total % 60,
+  }
 }
 
-function calcTimeLeft(targetDateStr?: string): TimeLeft {
-  const target = targetDateStr 
-    ? new Date(targetDateStr).getTime()
-    : new Date('2026-10-17T16:00:00+03:00').getTime()
-  const now = Date.now()
-  const diff = Math.max(0, target - now)
-
-  const totalSeconds = Math.floor(diff / 1000)
-  const months = Math.floor(totalSeconds / (30 * 24 * 3600))
-  const afterMonths = totalSeconds % (30 * 24 * 3600)
-  const days = Math.floor(afterMonths / (24 * 3600))
-  const afterDays = afterMonths % (24 * 3600)
-  const hours = Math.floor(afterDays / 3600)
-  const minutes = Math.floor((afterDays % 3600) / 60)
-  const seconds = afterDays % 60
-
-  return { months, days, hours, minutes, seconds }
-}
-
-function Pad({ n }: { n: number }) {
-  return <>{String(n).padStart(2, '0')}</>
-}
-
-const PLACEHOLDER: TimeLeft = { months: 0, days: 0, hours: 0, minutes: 0, seconds: 0 }
-
-export default function Countdown({ targetDate }: CountdownProps) {
-  const { t } = useLocale()
-  const [mounted, setMounted] = useState(false)
-  const [timeLeft, setTimeLeft] = useState<TimeLeft>(PLACEHOLDER)
+/**
+ * Tek bir rakam: değiştiğinde eskisi sallanarak düşer, yenisi yukarıdan
+ * zıplayıp kalça hareketiyle yerine oturur. Hareketin büyüklüğü --amp ile
+ * ayarlanır (saniye küçük, gün en büyük).
+ */
+function DancingDigit({ char }: { char: string }) {
+  const [cur, setCur] = useState(char)
+  const [prev, setPrev] = useState<string | null>(null)
+  const [beat, setBeat] = useState(0)
+  const last = useRef(char)
 
   useEffect(() => {
-    setMounted(true)
-    setTimeLeft(calcTimeLeft(targetDate))
-    const id = setInterval(() => setTimeLeft(calcTimeLeft(targetDate)), 1000)
-    return () => clearInterval(id)
+    if (char === last.current) return
+    const old = last.current
+    last.current = char
+    const id = setTimeout(() => {
+      setPrev(old)
+      setCur(char)
+      setBeat((b) => b + 1)
+    }, 0)
+    return () => clearTimeout(id)
+  }, [char])
+
+  return (
+    <span className="relative inline-block">
+      {prev !== null && (
+        <span
+          key={`o${beat}`}
+          aria-hidden="true"
+          className="digit-out absolute inset-0"
+          onAnimationEnd={() => setPrev(null)}
+        >
+          <span className="gold-foil">{prev}</span>
+        </span>
+      )}
+      <span key={`n${beat}`} className={beat > 0 ? 'digit-in inline-block' : 'inline-block'}>
+        <span className="gold-foil">{cur}</span>
+      </span>
+    </span>
+  )
+}
+
+const EMPTY: TimeLeft = { days: 0, hours: 0, minutes: 0, seconds: 0 }
+
+export default function Countdown({ targetDate = FESTIVAL_START }: { targetDate?: string }) {
+  const { t } = useLocale()
+  const [time, setTime] = useState<TimeLeft | null>(null)
+
+  useEffect(() => {
+    const tick = () => setTime(calcTimeLeft(targetDate))
+    const first = setTimeout(tick, 0)
+    const id = setInterval(tick, 1000)
+    return () => {
+      clearTimeout(first)
+      clearInterval(id)
+    }
   }, [targetDate])
 
-  const display = mounted ? timeLeft : PLACEHOLDER
-
+  const d = time ?? EMPTY
   const units = [
-    { label: t('countdown.months'), value: display.months },
-    { label: t('countdown.days'), value: display.days },
-    { label: t('countdown.hours'), value: display.hours },
-    { label: t('countdown.minutes'), value: display.minutes },
-    { label: t('countdown.seconds'), value: display.seconds },
+    { label: t('countdown.days'), value: String(d.days), amp: 1.35 },
+    { label: t('countdown.hours'), value: String(d.hours).padStart(2, '0'), amp: 1 },
+    { label: t('countdown.minutes'), value: String(d.minutes).padStart(2, '0'), amp: 0.7 },
+    { label: t('countdown.seconds'), value: String(d.seconds).padStart(2, '0'), amp: 0.28 },
   ]
 
   return (
-    <div className="flex flex-wrap justify-center gap-4">
-      {units.map(({ label, value }) => (
+    <div
+      className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-5"
+      role="timer"
+      aria-live="off"
+      aria-label={`${d.days} ${t('countdown.days')}, ${d.hours} ${t('countdown.hours')}, ${d.minutes} ${t('countdown.minutes')}`}
+    >
+      {units.map(({ label, value, amp }) => (
         <div
           key={label}
-          className="flex flex-col items-center justify-center w-24 h-24 sm:w-28 sm:h-28 rounded-xl border border-yellow-500/40 bg-black/40 backdrop-blur-sm"
+          className="relative flex flex-col items-center justify-center rounded-[28px] bg-gradient-to-b from-[#161012] to-[#0b0809] px-4 py-6 sm:py-8"
+          style={{ boxShadow: 'inset 0 0 0 1px rgba(233,185,73,0.45), 0 24px 50px -26px rgba(184,20,47,0.55)' }}
         >
-          <span className="text-3xl sm:text-4xl font-extrabold text-yellow-400 tabular-nums">
-            <Pad n={value} />
+          {/* ampul çerçeve */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-[6px] rounded-[22px]"
+            style={{
+              backgroundImage: 'radial-gradient(circle, #ffe08a 0 2px, transparent 2.5px)',
+              backgroundSize: '16px 16px',
+              WebkitMask: 'linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0)',
+              mask: 'linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0)',
+              padding: '4px',
+              opacity: 0.55,
+            }}
+          />
+          <span
+            className="flex font-display text-5xl font-bold tabular-nums leading-none sm:text-6xl lg:text-7xl"
+            style={{ '--amp': amp } as CSSProperties}
+          >
+            {time ? (
+              // sağdan indeksleniyor: gün sayısı 100 → 99 olduğunda birler basamağı aynı kalır
+              value.split('').map((ch, i) => <DancingDigit key={value.length - i} char={ch} />)
+            ) : (
+              <span className="gold-foil">–</span>
+            )}
           </span>
-          <span className="text-xs sm:text-sm font-semibold text-orange-300 uppercase tracking-widest mt-1">
-            {label}
-          </span>
+          <span className="mt-3 text-sm font-medium tracking-wide text-ivory/70">{label}</span>
         </div>
       ))}
     </div>

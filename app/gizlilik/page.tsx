@@ -2,7 +2,7 @@
 
 export default function GizlilikPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#0a0a1a] via-[#1a1a2e] to-[#0a0a1a] text-white pt-32 pb-20 px-4">
+    <div className="min-h-screen bg-gradient-to-b from-[#0a0a1a] via-[#2a050c] to-[#0a0a1a] text-white pt-32 pb-20 px-4">
       <div className="mx-auto max-w-3xl">
         {/* Header */}
         <div className="text-center mb-12">

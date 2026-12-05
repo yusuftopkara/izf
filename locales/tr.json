@@ -12,18 +12,25 @@
     "logout": "Çıkış Yap",
     "ticketLookup": "Bilet Sorgula",
     "ticketLookupShort": "Biletim",
-    "userFallback": "Kullanıcı"
+    "userFallback": "Kullanıcı",
+    "buyTicket": "Bilet al"
   },
   "hero": {
-    "title": "9. Istanbul International",
+    "anniversary": "10. yıl",
+    "since": "2019'dan beri",
+    "title": "International Istanbul Zumba Festival",
+    "date": "7–10 Mayıs 2027",
+    "location": "Green Park Hotel Pendik Convention Center, İstanbul",
+    "cta": "WhatsApp'tan bilet al",
+    "programLink": "4 günlük programı gör",
+    "mute": "Sesi kapat",
+    "unmute": "Sesi aç",
     "subtitle": "Zumba Festival",
-    "date": "17-18 Ekim 2026",
-    "location": "Green Park Hotel Pendik, Istanbul",
-    "cta": "Biletini Al",
-    "scroll": "Keşfet"
+    "scroll": "Keşfet",
+    "kicker": "10. yıl kutlaması"
   },
   "ticket": {
-    "buy": "Biletini Al",
+    "buy": "WhatsApp'tan bilet al",
     "price": "200 €",
     "perPerson": "kişi başı",
     "capacity": "kapasite",
@@ -44,7 +51,7 @@
       "nameLabel": "Ad Soyad",
       "emailLabel": "E-posta",
       "phoneLabel": "Telefon",
-      "optional": "Opsiyonel",
+      "optional": "opsiyonel",
       "createTicketBtn": "Biletimi Oluştur",
       "creatingTicket": "Biletiniz Oluşturuluyor",
       "ticketCreated": "Biletiniz Oluşturuldu!",
@@ -59,30 +66,19 @@
       "goToProfile": "Profilime Git",
       "paymentSuccess": "Ödeme Başarılı!",
       "claimInstructions": "Biletinizi oluşturmak için bilgilerinizi girin.",
-      "nameLabel": "Ad Soyad",
       "namePlaceholder": "Adınız Soyadınız",
-      "emailLabel": "E-posta",
-      "phoneLabel": "Telefon",
-      "createTicketBtn": "Biletimi Oluştur",
-      "creatingTicket": "Biletiniz Oluşturuluyor",
-      "ticketCreated": "Biletiniz Oluşturuldu!",
-      "paymentCompleteDesc": "Ödemeniz tamamlandı. Biletiniz aşağıda.",
-      "ticketSentEmail": "Biletiniz e-posta adresinize de gönderildi.",
-      "ticketFailed": "Biletiniz Oluşturulamadı",
       "alreadyUsed": "Bu bilet zaten kullanılmış.",
       "wrongEmail": "E-posta adresi bilgilerinizle eşleşmiyor.",
-      "completeFailed": "Bilet oluşturulamadı.",
-      "genericError": "Bir sorun oluştu",
+      "completeFailed": "Ödeme tamamlaması başarısız oldu.",
+      "genericError": "Bir hata oluştu",
       "verifyingPayment": "Ödemeniz Doğrulanıyor",
       "pleaseWait": "Lütfen bekleyin...",
-
       "email": "E-posta",
       "emailPlaceholder": "ornek@email.com",
       "phone": "Telefon",
       "phonePlaceholder": "05XX XXX XX XX",
       "quantity": "Bilet Adedi",
       "coupon": "Kupon Kodu",
-      "optional": "opsiyonel",
       "couponPlaceholder": "KUPON KODUNUZU GİRİN",
       "apply": "Uygula",
       "pay": "Ödemeye Geç",
@@ -112,10 +108,8 @@
       "opensInNewTab": "Yeni sekmede açılacaktır",
       "eventDate": "17-18 Ekim 2026 • Green Park Hotel Pendik",
       "paymentNotFetched": "Ödeme bağlantısı alınamadı.",
-      "genericError": "Bir hata oluştu",
       "paymentRefNotFound": "Ödeme referansı bulunamadı.",
-      "paymentNotConfirmed": "Ödeme doğrulanamadı. Lütfen birkaç dakika bekleyip sayfayı yenileyin veya bizimle iletişime geçin.",
-      "completeFailed": "Ödeme tamamlaması başarısız oldu."
+      "paymentNotConfirmed": "Ödeme doğrulanamadı. Lütfen birkaç dakika bekleyip sayfayı yenileyin veya bizimle iletişime geçin."
     },
     "payment": {
       "waitingTitle": "Ödemeniz Bekleniyor...",
@@ -186,48 +180,41 @@
     "kvkk": "KVKK Aydınlatma Metni",
     "privacy": "Gizlilik Politikası",
     "cookies": "Çerez Politikası",
-    "credit": "Tasarım ve Kodlama"
+    "credit": "Tasarım ve Kodlama",
+    "legal": "Yasal metinler"
   },
   "countdown": {
-    "title": "Festivale Kalan Süre",
-    "date": "17 Ekim 2026 saat 16:00",
+    "title": "Perdenin açılmasına kalan süre",
+    "date": "Welcome Party · 7 Mayıs 2027",
     "months": "Ay",
     "days": "Gün",
     "hours": "Saat",
     "minutes": "Dakika",
-    "seconds": "Saniye"
+    "seconds": "Saniye",
+    "cta": "Biletini al",
+    "ctaNote": "Önceki yıllarda otel 3 ay içinde doldu."
   },
   "venue": {
     "title": "Etkinlik Yeri",
     "defaultDescription": "İstanbul'un en prestijli otellerinden biri olan Green Park Hotel'de gerçekleşecek olan bu özel etkinlikte, profesyonel dans salonları ve konforlu ortam ile unutulmaz bir deneyim sizi bekliyor.",
-    "defaultAddress": "Pendik, İstanbul"
+    "defaultAddress": "Pendik, İstanbul",
+    "lead": "Festival, Pendik'te deniz kenarındaki Green Park Hotel'in kongre merkezinde. Konaklama, salonlar ve havuzlar aynı yerde.",
+    "mapTitle": "Etkinlik yeri haritası"
   },
   "contact": {
     "title": "İletişim",
-    "subtitle": "Bize Ulaşın"
+    "subtitle": "Sorunuz mu var?",
+    "lead": "Bilet, otel ve program için WhatsApp'tan yazın; duyurular için Instagram'ı takip edin."
   },
   "gallery": {
-    "title": "Anılar",
-    "subtitle": "Önceki Festivallerden Görüntüler",
+    "title": "Önceki festivallerden",
+    "subtitle": "2019'dan bu yana dokuz festival, binlerce dansçı.",
     "zoom": "Yakınlaştır"
   },
   "videos": {
     "title": "Festivali İzle",
     "subtitle": "Festival Videoları",
     "invalidUrl": "Geçersiz video URL"
-  },
-  "ticketStatus": {
-    "title": "BİLET DURUMU",
-    "limited": "Sınırlı Sayıda",
-    "secureNow": "Yerini Şimdi Güvence Altına Al!",
-    "buyNow": "Hemen Satın Al"
-  },
-  "beto": {
-    "specialGuest": "Özel Konuk",
-    "defaultTitle": "BETO PEREZ ILE ZUMBA",
-    "defaultSubtitle": "Zumba'nın yaratıcısı ile unutulmaz bir deneyim",
-    "defaultDescription": "Dünyaca ünlü Zumba eğitmeni Beto Perez ile canlı bir Zumba seansına katılın. Enerji dolu müzikler ve profesyonel dans hareketleriyle kendinizi müziğin ritmine bırakın.",
-    "defaultButtonText": "Bilet Al"
   },
   "admin": {
     "tickets": "Biletler",
@@ -318,5 +305,43 @@
   "closed": {
     "title": "Site Geçici Olarak Kapalı",
     "message": "Istanbul Zumba Festival sitesi şu anda bakım çalışması nedeniyle geçici olarak kapalıdır. Daha sonra tekrar ziyaret ediniz."
+  },
+  "program": {
+    "title": "Dört gün, dört gece",
+    "lead": "Welcome Party ile açılış, iki tam gün master class ve gece partileri, finalde havuz ve tekne partisi."
+  },
+  "lineup": {
+    "title": "Sahnedeki isimler",
+    "lead": "Dünyanın dört bir yanından eğitmenler 10. yıl için İstanbul'da. Kadro açıklandıkça güncellenir.",
+    "specialGuest": "Özel konuk",
+    "surprise": "Sürpriz isim",
+    "surpriseNote": "Yakında açıklanacak",
+    "fullPosterAlt": "10. International Istanbul Zumba Festival – tüm eğitmen kadrosu posteri"
+  },
+  "highlights": {
+    "title": "10. yıla özel",
+    "lead": "2019'da başlayan yolculuğun onuncu yılını, 1.000'den fazla dansçıyla birlikte kutluyoruz."
+  },
+  "tickets": {
+    "title": "Biletler yalnızca WhatsApp'tan",
+    "lead": "Festival biletleri ve paket seçenekleri için bize WhatsApp'tan yazın. Ekibimiz size güncel fiyatları ve ödeme bilgisini iletir.",
+    "hotelNote": "Önceki yıllarda otel üç ay içinde doldu. Grubunuzu şimdiden planlayın.",
+    "cta": "WhatsApp'tan yaz",
+    "lookup": "Biletimi sorgula",
+    "step1": "WhatsApp'tan bize yazın, kaç kişi olduğunuzu belirtin.",
+    "step2": "Size uygun bilet ve otel paketini, fiyatıyla birlikte iletelim.",
+    "step3": "Ödemeniz onaylanınca biletiniz adınıza düzenlenir."
+  },
+  "whatsapp": {
+    "festivalMessage": "Merhaba, 10. İstanbul Zumba Festivali (7-10 Mayıs 2027) için bilet almak istiyorum.",
+    "infoMessage": "Merhaba, İstanbul Zumba Festivali hakkında bilgi almak istiyorum."
+  },
+  "presenterCard": {
+    "onStage": "7–10 Mayıs 2027'de Green Park Hotel Pendik'te, 10. International Istanbul Zumba Festival sahnesinde.",
+    "cta": "Bu festival için bilet al",
+    "whatsappMessage": "Merhaba, 10. İstanbul Zumba Festivali için bilet almak istiyorum. ({name} dersleri için)",
+    "host": "Ev sahibi",
+    "presenter": "Eğitmen",
+    "open": "Kişi kartını aç"
   }
 }

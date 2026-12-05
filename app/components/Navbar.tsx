@@ -1,12 +1,15 @@
 'use client'
 
 import Image from 'next/image'
+
 import Link from 'next/link'
 import { useEffect, useState, useCallback } from 'react'
 import AuthModal from './AuthModal'
 import { getAuthToken, removeAuthToken, getAuthUser } from './AuthModal'
 import { useLocale } from '../context/LocaleContext'
 import { api } from '../lib/api'
+import { whatsappLink } from '../lib/festival'
+import { WhatsAppIcon } from './TicketClient'
 
 export default function Navbar() {
   const { locale, setLocale, t } = useLocale()
@@ -97,57 +100,46 @@ export default function Navbar() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
-            ? 'bg-[#0d0d1a]/80 backdrop-blur-md border-b border-white/10 shadow-lg'
+            ? 'bg-[#070506]/85 backdrop-blur-md border-b border-[#e8bd55]/25 shadow-lg'
             : 'bg-transparent'
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
           {/* Left: Logo + site name */}
           <Link href="/" className="flex items-center gap-2 hover:opacity-90 transition">
-            <Image
-              src="/images/festival-logo.png"
-              alt="Istanbul Zumba Festival"
-              width={48}
-              height={48}
-              className="rounded-full"
-            />
-            <span className="hidden md:block text-lg font-bold text-white">
-              Istanbul <span className="text-orange-400">Zumba</span> Festival
-            </span>
+            <Image src="/images/izf-10-logo.png" alt="" width={44} height={44} className="h-11 w-11 drop-shadow-[0_0_10px_rgba(255,224,138,0.35)]" />
+            <span className="hidden font-display text-xl italic text-ivory md:inline">Istanbul Zumba Festival</span>
+            <span className="sr-only md:hidden">Istanbul Zumba Festival</span>
           </Link>
 
           {/* Right: Auth buttons or user menu */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             {/* Language Switcher */}
             <div className="flex items-center rounded-full bg-white/10 overflow-hidden">
               <button
                 onClick={() => setLocale('tr')}
-                className={`px-3 py-2 text-sm font-bold transition ${locale === 'tr' ? 'bg-orange-500 text-white' : 'text-white/60 hover:text-white'}`}
+                className={`px-2.5 py-2 text-sm font-bold transition sm:px-3 ${locale === 'tr' ? 'bg-[#e9b949] text-[#2a050c]' : 'text-white/60 hover:text-white'}`}
               >
                 TR
               </button>
               <button
                 onClick={() => setLocale('en')}
-                className={`px-3 py-2 text-sm font-bold transition ${locale === 'en' ? 'bg-orange-500 text-white' : 'text-white/60 hover:text-white'}`}
+                className={`px-2.5 py-2 text-sm font-bold transition sm:px-3 ${locale === 'en' ? 'bg-[#e9b949] text-[#2a050c]' : 'text-white/60 hover:text-white'}`}
               >
                 EN
               </button>
             </div>
 
-            <Link
-              href="/bilet-sorgula"
-              aria-label={t('nav.ticketLookup')}
-              className="inline-flex items-center gap-1.5 rounded-full border border-orange-400/50 px-3 py-2 text-sm font-semibold text-orange-300 transition hover:bg-orange-500/10 hover:border-orange-400 sm:px-4"
+            <a
+              href={whatsappLink(t('whatsapp.festivalMessage'))}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t('nav.buyTicket')}
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#25d366] p-2.5 text-sm font-semibold text-[#06240f] transition hover:brightness-110 sm:px-4 sm:py-2"
             >
-              {/* Ticket + search icon (mobile-only) */}
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-4 w-4 sm:hidden" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
-              </svg>
-              {/* Short label on mobile */}
-              <span className="text-xs sm:hidden">{t('nav.ticketLookupShort')}</span>
-              {/* Full label on desktop */}
-              <span className="hidden sm:inline">{t('nav.ticketLookup')}</span>
-            </Link>
+              <WhatsAppIcon className="h-4 w-4" />
+              <span className="hidden sm:inline">{t('nav.buyTicket')}</span>
+            </a>
             {user ? (
               /* Logged in state */
               <div className="relative">
@@ -155,7 +147,7 @@ export default function Navbar() {
                   onClick={() => setMenuOpen((v) => !v)}
                   className="flex items-center gap-2 rounded-full bg-white/10 px-3 py-2 text-sm font-semibold text-white transition hover:bg-white/20"
                 >
-                  <div className="flex h-7 w-7 items-center justify-center rounded-full bg-orange-500 text-xs font-bold text-white">
+                  <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#e9b949] text-xs font-bold text-[#2a050c]">
                     {displayName.charAt(0).toUpperCase()}
                   </div>
                   <span className="hidden sm:block max-w-[100px] truncate">{displayName}</span>
@@ -165,13 +157,13 @@ export default function Navbar() {
                 </button>
 
                 {menuOpen && (
-                  <div className="absolute right-0 top-full mt-2 w-48 rounded-2xl bg-[#1a1a2e] border border-white/10 shadow-2xl overflow-hidden">
+                  <div className="absolute right-0 top-full mt-2 w-48 rounded-2xl bg-[#2a050c] border border-[#e9b949]/20 shadow-2xl overflow-hidden">
                     <Link
                       href="/profile"
                       onClick={() => setMenuOpen(false)}
                       className="flex items-center gap-3 px-4 py-3 text-sm text-white hover:bg-white/10 transition"
                     >
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-4 w-4 text-orange-400">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-4 w-4 text-[#e9b949]">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                       </svg>
                       {t('nav.myProfile')}
@@ -182,7 +174,7 @@ export default function Navbar() {
                         onClick={() => setMenuOpen(false)}
                         className="flex items-center gap-3 px-4 py-3 text-sm text-white hover:bg-white/10 transition"
                       >
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-4 w-4 text-orange-400">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="h-4 w-4 text-[#e9b949]">
                           <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                         </svg>
                         {t('nav.admin')}
@@ -205,13 +197,13 @@ export default function Navbar() {
               <>
                 <button
                   onClick={() => openAuth('login')}
-                  className="rounded-full border border-white/30 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10 hover:border-white/50"
+                  className="whitespace-nowrap rounded-full border border-white/30 px-3 py-2 text-sm font-semibold text-white transition hover:bg-white/10 hover:border-white/50 sm:px-4"
                 >
                   {t('nav.login')}
                 </button>
                 <button
                   onClick={() => openAuth('register')}
-                  className="rounded-full bg-orange-500 px-4 py-2 text-sm font-bold text-white transition hover:bg-orange-400 shadow-lg shadow-orange-500/30"
+                  className="hidden whitespace-nowrap rounded-full bg-[#e9b949] px-4 py-2 text-sm font-bold sm:inline-flex text-[#2a050c] transition hover:brightness-110 shadow-lg shadow-[#e9b949]/20"
                 >
                   {t('nav.register')}
                 </button>

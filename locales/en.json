@@ -12,18 +12,25 @@
     "logout": "Logout",
     "ticketLookup": "Ticket Lookup",
     "ticketLookupShort": "My Ticket",
-    "userFallback": "User"
+    "userFallback": "User",
+    "buyTicket": "Tickets"
   },
   "hero": {
-    "title": "9th Istanbul International",
+    "anniversary": "10th edition",
+    "since": "since 2019",
+    "title": "International Istanbul Zumba Festival",
+    "date": "May 7–10, 2027",
+    "location": "Green Park Hotel Pendik Convention Center, Istanbul",
+    "cta": "Get tickets on WhatsApp",
+    "programLink": "See the 4-day programme",
+    "mute": "Mute",
+    "unmute": "Unmute",
     "subtitle": "Zumba Festival",
-    "date": "October 17-18, 2026",
-    "location": "Green Park Hotel Pendik, Istanbul",
-    "cta": "Get Your Ticket",
-    "scroll": "Explore"
+    "scroll": "Explore",
+    "kicker": "The 10th anniversary"
   },
   "ticket": {
-    "buy": "Get Your Ticket",
+    "buy": "Get tickets on WhatsApp",
     "price": "200 €",
     "perPerson": "per person",
     "capacity": "capacity",
@@ -93,7 +100,6 @@
       "goHome": "Back to Home",
       "paymentSuccess": "Payment Successful!",
       "nameLabel": "Full Name",
-      "namePlaceholder": "Your Full Name",
       "emailLabel": "Email",
       "phoneLabel": "Phone",
       "createTicketBtn": "Create My Ticket",
@@ -108,8 +114,7 @@
       "paymentNotFound": "Payment details not found. Please try again from the payment page.",
       "backToHome": "Back to Home",
       "goToProfile": "Go to My Profile",
-      "pleaseWait": "Please wait...",
-      "genericError": "An error occurred"
+      "pleaseWait": "Please wait..."
     },
     "payment": {
       "waitingTitle": "Waiting for your payment...",
@@ -180,48 +185,41 @@
     "kvkk": "KVKK Disclosure",
     "privacy": "Privacy Policy",
     "cookies": "Cookie Policy",
-    "credit": "Design & Development"
+    "credit": "Design & Development",
+    "legal": "Legal"
   },
   "countdown": {
-    "title": "Time Until Festival",
-    "date": "October 17, 2026 at 16:00",
+    "title": "Until the curtain rises",
+    "date": "Welcome Party · May 7, 2027",
     "months": "Months",
     "days": "Days",
     "hours": "Hours",
     "minutes": "Minutes",
-    "seconds": "Seconds"
+    "seconds": "Seconds",
+    "cta": "Get your ticket",
+    "ctaNote": "In previous years the hotel was fully booked within 3 months."
   },
   "venue": {
     "title": "Venue",
     "defaultDescription": "An unforgettable experience awaits you at Green Park Hotel, one of Istanbul's most prestigious hotels — with professional dance halls and a comfortable atmosphere.",
-    "defaultAddress": "Pendik, Istanbul, Türkiye"
+    "defaultAddress": "Pendik, Istanbul, Türkiye",
+    "lead": "The festival takes place at the convention centre of Green Park Hotel by the sea in Pendik. Rooms, halls and pools are all in one place.",
+    "mapTitle": "Event venue map"
   },
   "contact": {
     "title": "Contact",
-    "subtitle": "Get In Touch"
+    "subtitle": "Questions?",
+    "lead": "Message us on WhatsApp about tickets, hotel and programme, and follow Instagram for announcements."
   },
   "gallery": {
-    "title": "Memories",
-    "subtitle": "Moments from Previous Festivals",
+    "title": "From past festivals",
+    "subtitle": "Nine festivals and thousands of dancers since 2019.",
     "zoom": "Zoom"
   },
   "videos": {
     "title": "Watch the Festival",
     "subtitle": "Festival Videos",
     "invalidUrl": "Invalid video URL"
-  },
-  "ticketStatus": {
-    "title": "TICKET STATUS",
-    "limited": "Limited Availability",
-    "secureNow": "Secure Your Spot Now!",
-    "buyNow": "Buy Now"
-  },
-  "beto": {
-    "specialGuest": "Special Guest",
-    "defaultTitle": "ZUMBA WITH BETO PEREZ",
-    "defaultSubtitle": "An unforgettable experience with the founder of Zumba",
-    "defaultDescription": "Join a live Zumba session with the world-renowned Zumba instructor Beto Perez. Surrender yourself to the rhythm of music with energetic tunes and professional dance moves.",
-    "defaultButtonText": "Buy Ticket"
   },
   "admin": {
     "tickets": "Tickets",
@@ -312,5 +310,43 @@
   "closed": {
     "title": "Site Temporarily Closed",
     "message": "The Istanbul Zumba Festival website is temporarily closed for maintenance. Please visit again later."
+  },
+  "program": {
+    "title": "Four days, four nights",
+    "lead": "An opening Welcome Party, two full days of master classes and night parties, then a pool and boat party finale."
+  },
+  "lineup": {
+    "title": "On stage",
+    "lead": "Presenters from around the world come to Istanbul for the 10th edition. The lineup is updated as names are announced.",
+    "specialGuest": "Special guest",
+    "surprise": "Surprise name",
+    "surpriseNote": "Announced soon",
+    "fullPosterAlt": "10th International Istanbul Zumba Festival – full lineup poster"
+  },
+  "highlights": {
+    "title": "Only for the 10th",
+    "lead": "We celebrate ten years of a journey that began in 2019, together with more than 1,000 dancers."
+  },
+  "tickets": {
+    "title": "Tickets on WhatsApp only",
+    "lead": "Message us on WhatsApp for festival tickets and packages. Our team will send you current prices and payment details.",
+    "hotelNote": "In previous years the hotel was fully booked within three months. Plan your group early.",
+    "cta": "Message us on WhatsApp",
+    "lookup": "Look up my ticket",
+    "step1": "Message us on WhatsApp and tell us how many people are coming.",
+    "step2": "We send you the right ticket and hotel package with its price.",
+    "step3": "Once your payment is confirmed, your ticket is issued in your name."
+  },
+  "whatsapp": {
+    "festivalMessage": "Hello, I would like to buy tickets for the 10th Istanbul Zumba Festival (May 7-10, 2027).",
+    "infoMessage": "Hello, I would like to get information about the Istanbul Zumba Festival."
+  },
+  "presenterCard": {
+    "onStage": "On the stage of the 10th International Istanbul Zumba Festival, May 7–10, 2027, Green Park Hotel Pendik.",
+    "cta": "Get festival tickets",
+    "whatsappMessage": "Hello, I would like to buy tickets for the 10th Istanbul Zumba Festival. (for {name}'s classes)",
+    "host": "Host",
+    "presenter": "Presenter",
+    "open": "Open profile card"
   }
 }
