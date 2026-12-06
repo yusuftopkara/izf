@@ -21,9 +21,9 @@ export default function StageSpot({ side }: { side: 'left' | 'right' }) {
           className="stage-spot absolute inset-0"
           style={{ '--aim': isLeft ? '-30deg' : '30deg', transformOrigin: '50% 41.667%', animationDelay: isLeft ? '0s' : '-5.5s' } as CSSProperties}
         >
-          <div className="spot-beam absolute left-1/2 top-[76%] h-[135svh] w-[130svh] -translate-x-1/2" />
-          <div className="spot-lens absolute left-1/2 top-[66%] h-[26%] w-[140%] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(255,236,170,0.8),rgba(255,200,90,0.25)_45%,transparent_70%)] blur-md" />
-          <svg viewBox="0 0 80 120" className="absolute inset-0 h-full w-full overflow-visible drop-shadow-[0_8px_14px_rgba(0,0,0,0.75)]">
+          <div className="spot-beam absolute left-1/2 top-[76%] h-[78svh] w-[40svh] -translate-x-1/2 sm:h-[125svh] sm:w-[64svh]" />
+          <div className="spot-lens absolute left-1/2 top-[66%] h-[26%] w-[140%] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(255,236,170,0.75),rgba(255,200,90,0.22)_40%,transparent_70%)]" />
+          <svg viewBox="0 0 80 120" className="absolute inset-0 h-full w-full overflow-visible">
             <defs>
               <linearGradient id={`${id}-body`} x1="0" x2="1">
                 <stop offset="0" stopColor="#0d0a0b" />

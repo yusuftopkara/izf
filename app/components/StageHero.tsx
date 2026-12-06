@@ -18,14 +18,25 @@ export default function StageHero() {
 
   // Paralaks: hero kaydırıldıkça arka plan yakınlaşır, içerik yavaşça yükselip söner
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // Paralaks yalnızca masaüstünde: telefonda her kaydırma karesinde tüm hero'yu
+    // yeniden hesaplatmak ekran kararmasına yol açıyordu.
+    const parallax =
+      window.matchMedia('(min-width: 768px)').matches &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let raf = 0
+    let off = false
     const update = () => {
       raf = 0
       const el = sectionRef.current
       if (!el) return
       const p = Math.min(1, Math.max(0, window.scrollY / el.offsetHeight))
-      el.style.setProperty('--hp', p.toFixed(4))
+      if (parallax) el.style.setProperty('--hp', p.toFixed(4))
+      // hero ekrandan çıkınca spot, logo ve arka plan animasyonlarını durdur
+      const nowOff = p >= 0.98
+      if (nowOff !== off) {
+        off = nowOff
+        el.toggleAttribute('data-off', off)
+      }
     }
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update) }
     update()
@@ -94,7 +105,7 @@ export default function StageHero() {
       <div className="relative z-10" style={{ transform: 'translateY(calc(var(--hp) * 180px)) scale(calc(1 - var(--hp) * 0.12))', opacity: 'calc(1 - var(--hp) * 1.4)' }}>
       <div className="stage-reveal flex flex-col items-center px-6 pb-16 pt-28 text-center sm:pt-32">
         <div className="logo-float relative h-[250px] w-[250px] sm:h-[330px] sm:w-[330px]">
-          <div aria-hidden="true" className="absolute -inset-10 rounded-full bg-[radial-gradient(circle,rgba(255,224,138,0.45),rgba(179,18,46,0.25)_45%,transparent_70%)] blur-2xl" />
+          <div aria-hidden="true" className="absolute -inset-10 rounded-full bg-[radial-gradient(circle,rgba(255,224,138,0.45),rgba(179,18,46,0.22)_45%,transparent_72%)]" />
           <Image
             src="/images/izf-10-logo.png"
             alt="10th International Istanbul Zumba Festival"

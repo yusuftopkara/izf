@@ -124,7 +124,7 @@ function Lineup() {
 
   return (
     <section id="lineup" className="relative scroll-mt-20 overflow-hidden bg-ink px-4 py-24">
-      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-0 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-crimson/15 blur-[150px]" />
+      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-0 h-[520px] w-[900px] -translate-x-1/2 bg-[radial-gradient(ellipse_at_center,rgba(184,20,47,0.16),transparent_65%)]" />
       <div className="relative mx-auto max-w-6xl">
         <Reveal>
           <SectionHeading title={t('lineup.title')} lead={t('lineup.lead')} />
@@ -288,7 +288,7 @@ function Tickets() {
     <section id="tickets" className="scroll-mt-20 bg-ink px-4 py-24">
       <Reveal className="mx-auto max-w-5xl" from="zoom">
         <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-[#b8142f] via-[#7a1022] to-[#3a0c16] p-8 ring-1 ring-gold/40 sm:p-14">
-          <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gold/25 blur-3xl" />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 bg-[radial-gradient(circle,rgba(232,189,85,0.25),transparent_65%)]" />
           <div className="relative grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center">
             <div>
               <h2 className="font-display text-4xl font-bold leading-tight text-ivory sm:text-5xl">{t('tickets.title')}</h2>

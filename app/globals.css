@@ -210,6 +210,7 @@ body {
 /* Sahne spotları: lamba gövdesi + lensten çıkan hüzme, birlikte yavaşça döner */
 .stage-spot {
   transform-origin: 50% 0;
+  will-change: transform;
   animation: spot-aim 11s ease-in-out infinite alternate;
 }
 @keyframes spot-aim {
@@ -220,8 +221,18 @@ body {
   background: conic-gradient(from 167deg at 50% 0%, transparent 0deg, rgba(255, 228, 150, 0.2) 8deg, rgba(255, 240, 200, 0.3) 13deg, rgba(255, 228, 150, 0.2) 18deg, transparent 26deg);
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 95%);
   mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 95%);
-  mix-blend-mode: screen;
 }
+
+/* Hero ekran dışındayken sürekli animasyonlar durur (telefonda pil ve akıcılık) */
+[data-off] .stage-spot,
+[data-off] .spot-lens,
+[data-off] .ken-burns,
+[data-off] .logo-float,
+[data-off] .gold-foil {
+  animation-play-state: paused;
+}
+[data-off] .spot-beam,
+[data-off] .spot-lens { visibility: hidden; }
 .spot-power {
   animation: spot-power 0.9s ease-out 1.3s both;
 }
@@ -267,6 +278,14 @@ body {
   opacity: 1;
   transform: none;
   filter: none;
+}
+/* Telefonda bulanıklık filtresi yok: büyük blokları her karede bulanıklaştırmak
+   mobil ekran kartını zorluyor ve kaydırırken boş/siyah alanlar bırakıyordu. */
+@media (max-width: 767px) {
+  .reveal {
+    filter: none;
+    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
 }
 
 /* Başlık altı altın çizgi: görünür olunca çizilir */
