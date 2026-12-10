@@ -32,15 +32,6 @@ export default function PresenterModal({
     }
   }, [onClose])
 
-  const initials = presenter.name
-    .replace(/^(ZES|ZJ|NRP|DJ)\s+/i, '')
-    .split(/\s|&/)
-    .filter(Boolean)
-    .map((w) => w[0])
-    .slice(0, 2)
-    .join('')
-    .toUpperCase()
-
   return (
     <div
       className="fixed inset-0 z-[70] flex items-end justify-center bg-black/75 p-0 backdrop-blur-md sm:items-center sm:p-6"
@@ -63,17 +54,14 @@ export default function PresenterModal({
         </button>
 
         {/* Görsel */}
-        <div
-          className={`relative w-full overflow-hidden md:aspect-[9/16] md:h-auto ${
-            presenter.poster ? 'h-[42svh]' : 'h-36 sm:h-48'
-          }`}
-        >
+        <div className="relative h-[42svh] w-full overflow-hidden md:aspect-[9/16] md:h-auto">
           {presenter.poster ? (
             <Image src={presenter.poster} alt={presenter.name} fill sizes="(min-width: 768px) 300px, 100vw" quality={90} className="object-cover object-[50%_20%] md:object-top" />
           ) : (
+            // Henüz posteri olmayan isimler için festival logosu
             <div className="velvet absolute inset-0 grid place-items-center">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(246,197,68,0.35),transparent_60%)]" />
-              <span className="gold-foil relative font-display text-6xl font-black italic md:text-8xl">{initials}</span>
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(246,197,68,0.35),transparent_62%)]" />
+              <Image src="/images/izf-10-logo.png" alt="" width={260} height={260} className="relative h-auto w-[55%] max-w-[220px] drop-shadow-[0_10px_40px_rgba(246,197,68,0.45)]" />
             </div>
           )}
         </div>

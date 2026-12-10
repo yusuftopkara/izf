@@ -77,33 +77,38 @@ export const HOST: Presenter = {
   name: 'Atakan Uğurlu (ATA)',
   country: { tr: 'Türkiye', en: 'Türkiye' },
   note: { tr: 'Festival kurucusu', en: 'Festival founder' },
+  poster: '/images/presenters/atakan-ugurlu.jpg',
   instagram: ['ata_dans_fitness'],
 }
+
+const P = (file: string) => `/images/presenters/${file}.jpg`
 
 export const PRESENTERS: Presenter[] = [
   { name: 'William Flores', country: { tr: 'İsveç', en: 'Sweden' }, featured: true, poster: '/images/presenters/william-flores.jpg', instagram: ['williamflores'] },
   { name: 'ZES Steve Boedt', country: { tr: 'Belçika', en: 'Belgium' }, featured: true, poster: '/images/presenters/steve-boedt.jpg', instagram: ['steveboedt'] },
   { name: 'Sisters Chiara & Maria', country: { tr: 'Almanya', en: 'Germany' }, featured: true, poster: '/images/presenters/sisters.jpg', instagram: ['chiara.thesisters', 'maria.thesisters'] },
-  { name: 'ZES Jeff Nishi', country: { tr: 'Japonya', en: 'Japan' } },
-  { name: 'ZES Luca De Nigro', country: { tr: 'İtalya', en: 'Italy' } },
-  { name: 'NRP Hee', country: { tr: 'Güney Kore', en: 'South Korea' } },
-  { name: 'Karina Rocha', country: { tr: 'Brezilya', en: 'Brazil' } },
-  { name: 'ZJ Gülen Arzuman', country: { tr: 'Türkiye', en: 'Türkiye' } },
-  { name: 'ZJ George', country: { tr: 'Dubai, BAE', en: 'Dubai, UAE' } },
-  { name: 'Suzy', country: { tr: 'ABD', en: 'USA' } },
-  { name: 'Dan Puche', country: { tr: 'İspanya', en: 'Spain' } },
-  { name: 'Anna', country: { tr: 'Rusya', en: 'Russia' }, instagram: ['annastiledv'] },
-  { name: 'Keti', country: { tr: 'Gürcistan', en: 'Georgia' } },
-  { name: 'Miguel Valentin', country: { tr: 'Dominik Cumhuriyeti', en: 'Dominican Republic' } },
-  { name: 'William Estudante', country: { tr: 'Brezilya', en: 'Brazil' } },
-  { name: 'Henry Hernandez', country: { tr: 'Kolombiya', en: 'Colombia' } },
-  { name: 'Saer Jose', country: { tr: 'Yunanistan', en: 'Greece' } },
-  { name: 'Ivan Ligart', country: { tr: 'Macaristan', en: 'Hungary' } },
+  { name: 'ZES Jeff Nishi', country: { tr: 'Japonya', en: 'Japan' }, poster: P('jeff-nishi'), instagram: ['nishijeff'] },
+  { name: 'ZES Luca De Nigro', country: { tr: 'İtalya', en: 'Italy' }, poster: P('luca-de-nigro'), instagram: ['lucadenigrozes'] },
+  { name: 'NRP Hee', country: { tr: 'Güney Kore', en: 'South Korea' }, poster: P('nrp-hee'), instagram: ['zumba_seungheejo'] },
+  { name: 'Karina Rocha', country: { tr: 'Brezilya', en: 'Brazil' }, poster: P('karina-rocha'), instagram: ['karinarochadance'] },
+  { name: 'ZJ Gülen Arzuman', country: { tr: 'Türkiye', en: 'Türkiye' }, poster: P('gulen-arzuman'), instagram: ['zjgulen'] },
+  { name: 'ZJ George', country: { tr: 'Dubai, BAE', en: 'Dubai, UAE' }, poster: P('zj-george'), instagram: ['zj_george'] },
+  { name: 'Suzy', country: { tr: 'ABD', en: 'USA' }, poster: P('suzy'), instagram: ['zumba.suzy'] },
+  { name: 'Damla Amanat', country: { tr: 'Türkiye / Almanya', en: 'Türkiye / Germany' }, poster: P('damla-amanat'), instagram: ['damla.amanat'] },
+  { name: 'Dan Puche', country: { tr: 'İspanya', en: 'Spain' }, poster: P('dan-puche'), instagram: ['dan_puche'] },
+  { name: 'Anna', country: { tr: 'Rusya', en: 'Russia' }, poster: P('anna'), instagram: ['anna_voitsehovich'] },
+  { name: 'Keti', country: { tr: 'Gürcistan', en: 'Georgia' }, poster: P('keti'), instagram: ['zketevan'] },
+  { name: 'Miguel Valentin', country: { tr: 'Dominik Cumhuriyeti', en: 'Dominican Republic' }, poster: P('miguel-valentin'), instagram: ['miguel__valentin_'] },
+  { name: 'William Estudante', country: { tr: 'Brezilya', en: 'Brazil' }, poster: P('william-estudante'), instagram: ['williamestudante'] },
+  { name: 'Henry Hernandez', country: { tr: 'Kolombiya', en: 'Colombia' }, poster: P('henry-hernandez'), instagram: ['henry7hernandez'] },
+  { name: 'Saer Jose', country: { tr: 'Yunanistan', en: 'Greece' }, poster: P('saer-jose'), instagram: ['saerjose'] },
+  { name: 'Ivan Ligart', country: { tr: 'Macaristan', en: 'Hungary' }, poster: P('ivan-ligart'), instagram: ['ivan_ligart'] },
+  // DJ Amine için festival henüz poster paylaşmadı → kartta festival logosu gösterilir
   { name: 'DJ Amine', country: { tr: 'İtalya', en: 'Italy' } },
 ]
 
-/** Henüz açıklanmamış sürpriz isim sayısı */
-export const SURPRISE_COUNT = 2
+/** Henüz açıklanmamış sürpriz isim sayısı (Damla Amanat açıklandı → 1) */
+export const SURPRISE_COUNT = 1
 
 export const HIGHLIGHTS: Localized[] = [
   { tr: '10. yıla özel konserler', en: 'Exclusive 10th anniversary concerts' },
