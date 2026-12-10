@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import StageHero from './components/StageHero'
 import Countdown from './components/Countdown'
@@ -231,24 +231,62 @@ function Lineup() {
 }
 
 // ─── Kayan isim şeridi ──────────────────────────────────────────────────────
+// CSS animasyonu şeridi yarım piksellik konumlardan geçirdiği için tarayıcı
+// bayrakları (ve yazıyı) bulanıklaştırıyordu. Burada konum her karede ekranın
+// gerçek piksel ızgarasına yuvarlanır → bayraklar kayarken de keskin kalır.
+const MARQUEE_SECONDS = 38 // bir tam turun süresi (eski CSS animasyonuyla aynı hız)
+
+function useCrispMarquee() {
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    el.style.animation = 'none' // JS devreye girince CSS yedek animasyonu kapat
+
+    let half = el.scrollWidth / 2
+    const ro = new ResizeObserver(() => { half = el.scrollWidth / 2 })
+    ro.observe(el)
+
+    let x = 0
+    let last = performance.now()
+    let raf = 0
+    const tick = (now: number) => {
+      const dt = Math.min(now - last, 100) // sekme arka plandan dönünce sıçramasın
+      last = now
+      if (half > 0) {
+        x -= (half / MARQUEE_SECONDS) * (dt / 1000)
+        if (x <= -half) x += half
+        const dpr = window.devicePixelRatio || 1
+        el.style.transform = `translate3d(${Math.round(x * dpr) / dpr}px,0,0)`
+      }
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => { cancelAnimationFrame(raf); ro.disconnect() }
+  }, [])
+  return ref
+}
+
 function NameMarquee() {
   const people = [HOST, ...PRESENTERS]
+  const trackRef = useCrispMarquee()
   const row = (
     <div className="flex shrink-0 items-center">
       {people.map(({ name: n, flags }) => (
         <span key={n} className="flex items-center whitespace-nowrap px-6 font-display text-3xl italic text-gold-light/90 sm:text-4xl">
           {flags && flags.length > 0 && (
-            <span className="mr-4 flex shrink-0 -space-x-2">
+            <span className="mr-4 flex shrink-0 -space-x-2.5">
               {flags.map((c) => (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   key={c}
                   src={`/flags/${c}.svg`}
                   alt=""
-                  width={32}
-                  height={32}
-                  loading="lazy"
-                  className="h-7 w-7 rounded-full object-cover ring-2 ring-gold/80 shadow-[0_0_10px_rgba(232,189,85,0.35)] sm:h-8 sm:w-8"
+                  width={40}
+                  height={40}
+                  decoding="async"
+                  className="h-9 w-9 rounded-full object-cover ring-2 ring-gold/80 shadow-[0_0_10px_rgba(232,189,85,0.35)] sm:h-10 sm:w-10"
                 />
               ))}
             </span>
@@ -261,7 +299,7 @@ function NameMarquee() {
   )
   return (
     <div className="relative overflow-hidden border-y border-gold/40 bg-gradient-to-r from-[#3a0c16] via-[#b8142f] to-[#3a0c16] py-5" aria-hidden="true">
-      <div className="marquee-track">
+      <div ref={trackRef} className="marquee-track">
         {row}
         {row}
       </div>
