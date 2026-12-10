@@ -232,11 +232,27 @@ function Lineup() {
 
 // ─── Kayan isim şeridi ──────────────────────────────────────────────────────
 function NameMarquee() {
-  const names = [HOST.name, ...PRESENTERS.map((p) => p.name)]
+  const people = [HOST, ...PRESENTERS]
   const row = (
     <div className="flex shrink-0 items-center">
-      {names.map((n) => (
+      {people.map(({ name: n, flags }) => (
         <span key={n} className="flex items-center whitespace-nowrap px-6 font-display text-3xl italic text-gold-light/90 sm:text-4xl">
+          {flags && flags.length > 0 && (
+            <span className="mr-4 flex shrink-0 -space-x-2">
+              {flags.map((c) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  key={c}
+                  src={`/flags/${c}.svg`}
+                  alt=""
+                  width={32}
+                  height={32}
+                  loading="lazy"
+                  className="h-7 w-7 rounded-full object-cover ring-2 ring-gold/80 shadow-[0_0_10px_rgba(232,189,85,0.35)] sm:h-8 sm:w-8"
+                />
+              ))}
+            </span>
+          )}
           {n}
           <svg viewBox="0 0 24 24" className="ml-12 h-5 w-5 fill-gold" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" /></svg>
         </span>
