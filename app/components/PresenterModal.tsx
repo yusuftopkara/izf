@@ -99,9 +99,10 @@ export default function PresenterModal({
                 href={`https://www.instagram.com/${h}/`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-gold/60 px-6 py-3 font-medium text-gold-light transition hover:bg-gold/10"
+                aria-label={`Instagram: @${h}`}
+                className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[radial-gradient(circle_at_30%_107%,#fdf497_0%,#fdf497_5%,#fd5949_45%,#d6249f_60%,#285AEB_90%)] px-6 py-3 font-semibold text-white shadow-[0_10px_30px_-10px_rgba(214,36,159,0.7)] transition hover:scale-[1.02] hover:brightness-110"
               >
-                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" /></svg>
+                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none" /></svg>
                 @{h}
               </a>
             ))}
