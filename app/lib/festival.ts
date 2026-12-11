@@ -123,7 +123,7 @@ export const HIGHLIGHTS: Localized[] = [
   { tr: '10. yıla özel tekne partisi', en: 'A special anniversary boat party' },
 ]
 
-export const LINEUP_POSTER = '/images/presenters/lineup.jpg'
+export const LINEUP_POSTER = '/images/presenters/lineup-2027.jpg'
 
 /** İsimdeki unvan kısaltmasının açıklaması */
 export function presenterTitle(name: string): Localized | null {
